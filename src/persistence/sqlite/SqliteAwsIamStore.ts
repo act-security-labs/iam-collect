@@ -582,9 +582,24 @@ export class SqliteAwsIamStore implements AwsIamStore {
   }
 
   async listAccountIds(): Promise<string[]> {
-    const rows = this.query(
-      `SELECT DISTINCT account_id FROM resource_metadata WHERE partition=${quote(this.partition)}`
-    )
+    const partition = quote(this.partition)
+    // Loose index scan over PRIMARY KEY (partition, account_id, arn, metadata_type):
+    // hops directly to each distinct account_id via O(log N) B-tree seeks instead of
+    // scanning every row in resource_metadata.
+    const rows = this.query(`
+      WITH RECURSIVE distinct_accounts(account_id) AS (
+        SELECT MIN(account_id) FROM resource_metadata WHERE partition=${partition}
+        UNION ALL
+        SELECT (
+          SELECT MIN(account_id)
+          FROM resource_metadata
+          WHERE partition=${partition} AND account_id > distinct_accounts.account_id
+        )
+        FROM distinct_accounts
+        WHERE distinct_accounts.account_id IS NOT NULL
+      )
+      SELECT account_id FROM distinct_accounts WHERE account_id IS NOT NULL
+    `)
     return rows.map((r) => r.account_id)
   }
 
