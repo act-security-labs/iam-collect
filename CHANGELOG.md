@@ -1,3 +1,10 @@
+## [0.1.240](https://github.com/act-security-labs/iam-collect/compare/v0.1.239...v0.1.240) (2026-12-01)
+
+
+### Performance Improvements
+
+* use loose index scan for SqliteAwsIamStore.listAccountIds ([#375](https://github.com/act-security-labs/iam-collect/issues/375)) ([a6f3793](https://github.com/act-security-labs/iam-collect/commit/a6f379394da3d0a4893d196e56f432cc7194ed63))
+
 ## [0.1.239](https://github.com/act-security-labs/iam-collect/compare/v0.1.238...v0.1.239) (2026-11-28)
 
 ## [0.1.238](https://github.com/act-security-labs/iam-collect/compare/v0.1.237...v0.1.238) (2026-11-21)
