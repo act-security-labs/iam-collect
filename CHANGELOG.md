@@ -1,3 +1,5 @@
+## [0.1.244](https://github.com/act-security-labs/iam-collect/compare/v0.1.243...v0.1.244) (2026-12-26)
+
 ## [0.1.243](https://github.com/act-security-labs/iam-collect/compare/v0.1.242...v0.1.243) (2026-12-19)
 
 ## [0.1.242](https://github.com/act-security-labs/iam-collect/compare/v0.1.241...v0.1.242) (2026-12-12)
